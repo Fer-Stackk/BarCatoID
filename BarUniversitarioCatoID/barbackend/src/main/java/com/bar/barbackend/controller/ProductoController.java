@@ -18,33 +18,65 @@ public class ProductoController {
 
     @GetMapping
     public ApiResponse<List<Producto>> listarProductos() {
-        return new ApiResponse<>(true, "Lista de productos", productoService.listarProductos());
+        return new ApiResponse<>(
+                true,
+                "Lista de productos",
+                productoService.listarProductos());
+    }
+
+    @GetMapping("/stock-bajo")
+    public ApiResponse<List<Producto>> listarProductosConStockBajo() {
+        return new ApiResponse<>(
+                true,
+                "Productos con stock bajo",
+                productoService.listarProductosConStockBajo());
     }
 
     @PostMapping
     public ApiResponse<Producto> crearProducto(@RequestBody Producto producto) {
-        return new ApiResponse<>(true, "Producto creado correctamente", productoService.crearProducto(producto));
+        return new ApiResponse<>(
+                true,
+                "Producto creado correctamente",
+                productoService.crearProducto(producto));
     }
 
     @PutMapping("/{id}")
-    public ApiResponse<Producto> actualizarProducto(@PathVariable Long id, @RequestBody Producto producto) {
-        Producto productoActualizado = productoService.actualizarProducto(id, producto);
+    public ApiResponse<Producto> actualizarProducto(
+            @PathVariable Long id,
+            @RequestBody Producto producto) {
+
+        Producto productoActualizado =
+                productoService.actualizarProducto(id, producto);
 
         if (productoActualizado == null) {
-            return new ApiResponse<>(false, "Producto no encontrado", null);
+            return new ApiResponse<>(
+                    false,
+                    "Producto no encontrado",
+                    null);
         }
 
-        return new ApiResponse<>(true, "Producto actualizado correctamente", productoActualizado);
+        return new ApiResponse<>(
+                true,
+                "Producto actualizado correctamente",
+                productoActualizado);
     }
 
     @DeleteMapping("/{id}")
     public ApiResponse<String> eliminarProducto(@PathVariable Long id) {
-        boolean eliminado = productoService.eliminarProducto(id);
+
+        boolean eliminado =
+                productoService.eliminarProducto(id);
 
         if (!eliminado) {
-            return new ApiResponse<>(false, "Producto no encontrado", null);
+            return new ApiResponse<>(
+                    false,
+                    "Producto no encontrado",
+                    null);
         }
 
-        return new ApiResponse<>(true, "Producto eliminado correctamente", null);
+        return new ApiResponse<>(
+                true,
+                "Producto eliminado correctamente",
+                null);
     }
 }

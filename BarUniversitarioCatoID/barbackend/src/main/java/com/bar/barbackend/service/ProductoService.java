@@ -23,6 +23,12 @@ public class ProductoService {
     }
 
     public Producto crearProducto(Producto producto) {
+
+        if (producto.getNombre() == null || producto.getNombre().isBlank()) return null;
+        if (producto.getPrecio() == null || producto.getPrecio() < 0) return null;
+        if (producto.getStock() == null || producto.getStock() < 0) return null;
+        if (producto.getCategoria() == null || producto.getCategoria().getId() == null) return null;
+
         producto.setEstado(true);
         return productoRepository.save(producto);
     }
@@ -31,9 +37,10 @@ public class ProductoService {
 
         Producto producto = productoRepository.findById(id).orElse(null);
 
-        if (producto == null) {
-            return null;
-        }
+        if (producto == null) return null;
+        if (productoActualizado.getNombre() == null || productoActualizado.getNombre().isBlank()) return null;
+        if (productoActualizado.getPrecio() == null || productoActualizado.getPrecio() < 0) return null;
+        if (productoActualizado.getStock() == null || productoActualizado.getStock() < 0) return null;
 
         producto.setNombre(productoActualizado.getNombre());
         producto.setDescripcion(productoActualizado.getDescripcion());
@@ -48,11 +55,16 @@ public class ProductoService {
 
         Producto producto = productoRepository.findById(id).orElse(null);
 
-        if (producto == null) {
-            return false;
-        }
+        if (producto == null) return false;
 
         productoRepository.delete(producto);
         return true;
+    }
+
+    public List<Producto> listarProductosConStockBajo() {
+        return productoRepository.findAll()
+                .stream()
+                .filter(producto -> producto.getStock() != null && producto.getStock() <= 5)
+                .toList();
     }
 }
